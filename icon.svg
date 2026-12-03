@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="よやくちゃんのアイコン">
+  <!-- アイコン：カレンダーと、笑顔のピックルボール -->
+  <defs>
+    <clipPath id="yc-round"><circle cx="50" cy="50" r="46"/></clipPath>
+    <clipPath id="yc-cal"><rect x="26" y="17" width="49" height="46" rx="5.5"/></clipPath>
+  </defs>
+  <circle cx="50" cy="50" r="50" fill="#fff"/>
+  <circle cx="50" cy="50" r="46" fill="#2e9c76"/>
+  <g clip-path="url(#yc-round)">
+    <g transform="rotate(-8 50.5 38)">
+      <g clip-path="url(#yc-cal)">
+        <rect x="26" y="17" width="49" height="46" fill="#fff"/>
+        <rect x="26" y="17" width="49" height="13.5" fill="#de6352"/>
+      </g>
+      <g stroke="#5c3a17" stroke-width="3" stroke-linecap="round">
+        <line x1="36" y1="14" x2="36" y2="20"/><line x1="61.5" y1="14" x2="61.5" y2="20"/>
+      </g>
+      <g fill="#d5d5d5">
+        <circle cx="34" cy="36.5" r="2.1"/><circle cx="42.3" cy="36.5" r="2.1"/><circle cx="50.6" cy="36.5" r="2.1"/><circle cx="67.2" cy="36.5" r="2.1"/>
+      </g>
+      <circle cx="58.9" cy="36.5" r="2.5" fill="#de6352"/>
+    </g>
+    <circle cx="50.4" cy="66.2" r="23" fill="#2e9c76"/>
+    <circle cx="50.4" cy="66.2" r="20.5" fill="#f3d44e"/>
+    <g fill="#a88a25">
+      <circle cx="50.4" cy="50.4" r="1.9"/><circle cx="59.7" cy="53.4" r="1.9"/><circle cx="65.4" cy="61.3" r="1.9"/>
+      <circle cx="65.4" cy="71.1" r="1.9"/><circle cx="59.7" cy="79" r="1.9"/><circle cx="50.4" cy="82" r="1.9"/>
+      <circle cx="41.1" cy="79" r="1.9"/><circle cx="35.4" cy="71.1" r="1.9"/><circle cx="35.4" cy="61.3" r="1.9"/>
+      <circle cx="41.1" cy="53.4" r="1.9"/>
+    </g>
+    <g fill="#f0a080"><circle cx="41.8" cy="69.6" r="2.4"/><circle cx="59" cy="69.6" r="2.4"/></g>
+    <g fill="#3a2a0e"><circle cx="45.8" cy="64.6" r="2.1"/><circle cx="55" cy="64.6" r="2.1"/></g>
+    <path d="M46.2 70.4 Q50.4 75 54.6 70.4" fill="none" stroke="#3a2a0e" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+</svg>
