@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- ほかのサイトへ、このページのアドレスを伝えない -->
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2e7d32">
+<meta name="apple-mobile-web-app-title" content="よやくちゃん">
+<title>よやくちゃん</title>
+<!--
+  入口のページ。中身は「画面いっぱいの枠」だけで、会員の情報は置かない。
+    会員ごとの専用URL … https://（このページ）/#k=（鍵）
+    登録用（LINEで共有）… https://（このページ）/#join
+  鍵は「#」より後ろに付ける。「#」より後ろは、このページを置いたサーバーへは送られない。
+  https://script.google.com/macros/s/AKfycbymFDm7NcSEp3bXVoAGvmp43AO3k_xiSsHW76d5UwnoRTKViOKkKixlD17bt4JPKozS5w/exec は、置くときに、よやくちゃんの公開用のURL（/exec で終わるもの）に置き換える。
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #f4f6f4; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  p { margin: 0; padding: 24px 16px; font: 16px/1.7 sans-serif; color: #333; }
+</style>
+</head>
+<body>
+<p id="wait">読み込んでいます…</p>
+<noscript><p>この画面を開くには、ブラウザの JavaScript を有効にしてください。</p></noscript>
+<script>
+(function () {
+  var APP = 'https://script.google.com/macros/s/AKfycbymFDm7NcSEp3bXVoAGvmp43AO3k_xiSsHW76d5UwnoRTKViOKkKixlD17bt4JPKozS5w/exec';
+  var hash = String(location.hash || '').replace(/^#/, '');
+  var query = '';
+  var m = /^k=([A-Za-z0-9-]{8,80})$/.exec(hash);
+  if (m) query = '?k=' + m[1];
+  else if (hash === 'join') query = '?p=join';
+  var frame = document.createElement('iframe');
+  frame.title = 'よやくちゃん';
+  frame.referrerPolicy = 'no-referrer';
+  frame.onload = function () {
+    var w = document.getElementById('wait');
+    if (w) w.parentNode.removeChild(w);
+  };
+  frame.src = APP + query;
+  document.body.appendChild(frame);
+  // 別の会員のURLを同じタブで開き直したときに、枠の中も入れ替える
+  window.addEventListener('hashchange', function () { location.reload(); });
+})();
+</script>
+</body>
+</html>
